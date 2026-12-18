@@ -1,0 +1,5 @@
+# Les tests ont le droit d'arrêter le programme : un test qui échoue doit s'arrêter.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true

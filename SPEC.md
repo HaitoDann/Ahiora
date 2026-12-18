@@ -39,12 +39,20 @@ Toute arithmétique sur les montants est vérifiée : un dépassement est une er
 Il faut voir Ahiora comme une forge avec une énorme cuve de métal. Pour forger une pièce il faut prendre du métal de la cuve et lorqu'il y a une transaction une fraction de pièce est refondu dans la cuve. Plus la cuve se vide moins la forge produit de pièce.
 Réservoir + offre en circulation = 1 Md.
 
+Objectif : S(t) = 10⁹ × (1 − 2^(−t/5)), t en années de blocs
+(1 an = 2 628 000 blocs). Demi-vie : 5 ans.
+
 À chaque bloc, après les transactions :
 
-    forge = réservoir / D   (division entière, arrondie vers le bas)
-    D = 30 ans × 2 628 000 blocs par an = 78 840 000
+    forge = réservoir / D     (division entière, arrondie vers le bas)
+    D     = 18 957 013
 
-La forge est créditée à l'adresse de réserve (fixée en genèse).
+La forge est créditée à l'adresse de réserve. S(t) est le total forgé ;
+les frais fondus retournent au réservoir et sont reforgés, donc l'offre
+en circulation reste inférieure ou égale à S(t).
+
+Invariant : réservoir + offre = 10⁹ AHIO, à chaque bloc.
+
 La forge limite ce qui est créé, pas ce qui est dépensé : ce qui est
 déjà dans la réserve peut être dépensé à tout moment.
 
